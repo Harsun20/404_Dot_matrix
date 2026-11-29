@@ -1,9 +1,0 @@
-{
-  "name": "blubie-404",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Blubie's haunted missing-file page",
-  "scripts": {
-    "start": "node server.js"
-  }
-}

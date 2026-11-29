@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12090c">
+<meta name="robots" content="noindex"><title>Lost in the stacks — Blubie’s file nook</title>
+<script>if(/afterSearch=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skip')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><script src="/game.js" defer></script></head>
+<body class="haunted lost">
+<div class="intro" id="intro" data-p="search" aria-hidden="true"><div class="blubie" id="face">•ᴗ•</div><p class="msg" id="imsg">One little look through the folders…</p></div>
+<main class="wrap stage">
+<header class="bar"><a class="brand" href="/"><i>b</i>Blubie’s file nook</a><span class="tag">Case 404 / open</span></header>
+<section class="head"><p class="lbl">File search complete</p><h1>The file is <em>gone.</em></h1>
+<p>Blubie searched every folder, but <code id="path">this path</code> has no file here. Blubie fell in the stacks and didn’t get up. Now their ghost is still looking for what got away.</p></section>
+<section class="panel" aria-labelledby="gh">
+<div class="row"><div><p class="lbl">After-hours search</p><h2 id="gh">Help Blubie find its killer.</h2></div><div class="score">SECTORS<strong id="score">0000</strong></div></div>
+<div class="frame" id="frame"><canvas id="game" aria-label="Dodge the bullets. Click a lane or use the arrow keys to move Blubie's ghost."></canvas>
+<button class="cover" id="cover" type="button"><span class="blubie ghost" style="--s:64px">✳</span><span class="t" id="ct">The stacks go on forever.</span><span class="c" id="cc">Blubie’s ghost is following the trail. Dodge the bullets.</span><span class="pill" id="cb">Start the search <b></b></span></button>
+<div class="hit" id="hit"></div></div>
+<div class="meta"><span>Click a lane or press <kbd>↑</kbd> <kbd>↓</kbd> to move. Same to start.</span><span id="hint" aria-live="polite">Blubie can wait.</span></div></section>
+<footer class="exit"><p>Want out of the stacks? Head back to the nook, return to the previous page, or check this path again.</p>
+<nav aria-label="Leave this missing page"><a class="pill solid" href="/">Home</a><button class="pill" id="back" type="button">Previous page</button><button class="pill" id="retry" type="button">Retry this path</button></nav></footer>
+<p class="foot">NO FILE FOUND · BLUBIE IS STILL LOOKING</p></main></body></html>
