@@ -1,7 +1,8 @@
 [build]
   publish = "public"
 
-# Netlify automatically serves public/404.html (with a real 404 status) for any unknown path.
+# Netlify serves public/404.html with a real HTTP 404 for any unknown path,
+# including nested paths such as /deep/lost/page.
 [[headers]]
   for = "/assets/fonts/*"
   [headers.values]

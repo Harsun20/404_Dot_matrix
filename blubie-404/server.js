@@ -1,16 +1,69 @@
-// Local preview that behaves like Netlify: real files are served, everything else gets 404.html with status 404.
-const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
-const root = path.join(__dirname, 'public'), port = Number(process.env.PORT || 4173);
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml' };
-const send = (res, file, status = 200) => fs.readFile(file, (err, data) => {
-  if (err) { res.writeHead(500); return res.end('Error'); }
-  res.writeHead(status, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(data);
-});
+'use strict';
+
+// Local preview that matches Netlify: real files are served normally;
+// every unknown path returns public/404.html with an actual 404 status.
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const NOT_FOUND_PAGE = path.join(PUBLIC_DIR, '404.html');
+const PORT = Number(process.env.PORT) || 4173;
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.ttf': 'font/ttf',
+  '.ico': 'image/x-icon'
+};
+
+function send(res, file, status, method) {
+  fs.readFile(file, (error, contents) => {
+    if (error) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('The page could not be loaded.');
+      return;
+    }
+
+    const isFont = file.startsWith(path.join(PUBLIC_DIR, 'assets') + path.sep);
+    res.writeHead(status, {
+      'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': isFont ? 'public, max-age=31536000, immutable' : 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    res.end(method === 'HEAD' ? undefined : contents);
+  });
+}
+
+function resolveFile(requestUrl) {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(requestUrl, 'http://localhost').pathname);
+  } catch (_) {
+    return null;
+  }
+  if (pathname.includes('\0')) return null;
+  if (pathname.endsWith('/')) pathname += 'index.html';
+
+  const file = path.resolve(PUBLIC_DIR, '.' + pathname);
+  if (file !== PUBLIC_DIR && !file.startsWith(PUBLIC_DIR + path.sep)) return null;
+  return file;
+}
+
 const server = http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
-  const file = path.join(root, p);
-  if (file.startsWith(root + path.sep) && p !== '/404.html' && fs.existsSync(file) && fs.statSync(file).isFile()) return send(res, file);
-  send(res, path.join(root, '404.html'), 404);
+  const file = resolveFile(req.url);
+  const isRealFile = file && file !== NOT_FOUND_PAGE &&
+    fs.existsSync(file) && fs.statSync(file).isFile();
+
+  if (isRealFile) send(res, file, 200, req.method);
+  else send(res, NOT_FOUND_PAGE, 404, req.method);
 });
-if (require.main === module) server.listen(port, () => console.log(`Blubie's 404 at http://localhost:${port}`));
+
+if (require.main === module) {
+  server.listen(PORT, () => console.log(`Blubie's file nook: http://localhost:${PORT}`));
+}
+
 module.exports = server;

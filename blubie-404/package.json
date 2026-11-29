@@ -1,1 +1,10 @@
-{ "name": "blubie-404", "version": "2.0.0", "private": true, "description": "Blubie's haunted missing-file page", "scripts": { "start": "node server.js" } }
+{
+  "name": "blubie-404",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Blubie's cute-to-haunted missing-file page and endless ghost game",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
